@@ -22,6 +22,9 @@ if uploaded_file:
         # Basic Data Cleaning
         df.dropna(how='all', inplace=True) # Remove completely empty rows
         df.columns = df.columns.str.strip() # Remove whitespace from headers
+        
+        # CRITICAL FIX: Convert all columns to object type to safely insert "N/A" into numeric/date columns
+        df = df.astype(object)
         df.fillna("N/A", inplace=True) # Handle missing values gracefully
         
         st.success(f"Data loaded and cleaned. Found {len(df)} records.")
